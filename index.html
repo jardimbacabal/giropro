@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Giro+ PRO | Gestão de Entregadores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Inter",sans-serif}:root{--bg:#081120;--card:#0F172A;--primary:#3B82F6;--accent:#06B6D4;--text:#F8FAFC;--muted:#94A3B8;--danger:#EF4444;--line:rgba(148,163,184,.16)}body{min-height:100vh;background:var(--bg);color:var(--text);overflow-x:hidden}.background{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 8%,rgba(59,130,246,.2),transparent 24%),radial-gradient(circle at 88% 12%,rgba(6,182,212,.16),transparent 22%),linear-gradient(135deg,#081120 0%,#0F172A 58%,#081120 100%)}.container{width:min(1220px,92%);margin:auto;padding:28px 0 56px}.header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.logo{font-size:31px;font-weight:800;background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.header-actions,.badge-row,.tab-row,.table-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.status,.badge{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700}.status,.badge.success{color:#CFFAFE;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.28)}.badge{color:#DBEAFE;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.22)}.badge.warn{color:#fde68a;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.22)}.badge.danger{color:#FECACA;background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.32)}.panel{background:rgba(15,23,42,.9);border:1px solid var(--line);border-radius:18px;padding:26px;backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.22)}.auth-layout,.app-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}.app-grid{grid-template-columns:1.25fr .75fr}.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}h1{font-size:clamp(34px,5vw,58px);line-height:1.05;max-width:780px;margin-bottom:14px}h2{font-size:27px;margin-bottom:12px}h3{font-size:19px;margin-bottom:8px}p{color:var(--muted);line-height:1.65}label{display:block;color:var(--muted);font-size:13px;font-weight:700;margin:16px 0 7px}input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;outline:none;padding:0 14px;background:rgba(8,17,32,.92);color:var(--text);font-size:15px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{min-height:44px;border:0;border-radius:12px;padding:0 16px;color:#fff;cursor:pointer;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-1px)}.btn:disabled{cursor:not-allowed;opacity:.55;transform:none}.btn-primary{background:linear-gradient(90deg,var(--primary),var(--accent));box-shadow:0 14px 30px rgba(59,130,246,.25)}.btn-ghost{background:rgba(15,23,42,.72);border:1px solid var(--line)}.btn-danger{background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.34);color:#FECACA}.btn-wide{width:100%;margin-top:18px}.hidden{display:none}.tab-row{margin:20px 0}.tab{background:rgba(8,17,32,.75);border:1px solid var(--line);color:var(--muted)}.tab.active{color:#fff;background:linear-gradient(90deg,rgba(59,130,246,.95),rgba(6,182,212,.95))}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}.stat{min-height:138px;padding:20px;border-radius:16px;background:rgba(8,17,32,.55);border:1px solid var(--line)}.stat span{color:var(--muted);font-size:13px;font-weight:700}.stat strong{display:block;margin:10px 0 6px;font-size:32px;line-height:1}.stat small{color:var(--muted)}.progress-track{width:100%;height:14px;margin:22px 0 9px;background:rgba(148,163,184,.14);border-radius:999px;overflow:hidden}.progress-bar{width:0%;height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:999px;transition:.35s}.split-line{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}.wallet-balance{font-size:46px;font-weight:800;margin:12px 0 6px}.route-window,.pix-box{margin-top:18px;padding:18px;border-radius:16px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.24)}.pix-box{background:rgba(6,182,212,.1);border-color:rgba(6,182,212,.24)}.live-map{height:360px;margin-top:16px;overflow:hidden;border-radius:16px;border:1px solid rgba(6,182,212,.24);background:#081120}.map-note{margin-top:10px;color:var(--muted);font-size:13px}.leaflet-container{background:#081120;color:#0f172a}.leaflet-control-attribution{font-size:10px}.route-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.route-metric{padding:16px;border-radius:14px;background:rgba(8,17,32,.55);border:1px solid var(--line)}.route-metric span{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:8px}.route-metric strong{font-size:25px}.route-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.divider{height:1px;background:var(--line);margin:22px 0}.history{display:grid;gap:10px;margin-top:16px;max-height:360px;overflow:auto;padding-right:4px}.history-item{display:flex;justify-content:space-between;gap:12px;padding:13px;border-radius:14px;background:rgba(8,17,32,.55);border:1px solid var(--line)}.history-item strong{display:block;margin-bottom:4px}.history-item small{color:var(--muted)}.history-value{text-align:right;font-weight:800;color:var(--accent);white-space:nowrap}.empty{color:var(--muted);padding:14px;border-radius:14px;background:rgba(8,17,32,.5);border:1px dashed var(--line)}.table-wrap{overflow:auto;margin-top:16px}table{width:100%;border-collapse:collapse;min-width:720px}th,td{padding:13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}td{color:var(--text);font-size:14px}.modal-backdrop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(8,17,32,.72);backdrop-filter:blur(10px)}.modal-backdrop.hidden{display:none}.modal{width:min(480px,100%);background:#0F172A;border:1px solid rgba(6,182,212,.28);border-radius:18px;padding:24px;box-shadow:0 28px 80px rgba(0,0,0,.45)}.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}@media(max-width:980px){.auth-layout,.app-grid,.admin-grid,.stats,.form-grid,.route-metrics,.route-actions{grid-template-columns:1fr}}@media(max-width:640px){.header{align-items:flex-start}.panel{padding:20px;border-radius:16px}.wallet-balance{font-size:38px}.split-line,.modal-actions{grid-template-columns:1fr;flex-direction:column}.live-map{height:300px}}
+  </style>
+</head>
+<body>
+<div class="background"></div>
+<main class="container">
+<header class="header"><div class="logo">Giro+ PRO</div><div class="header-actions"><div class="status" id="sessionStatus">Sistema online</div><button class="btn btn-ghost hidden" id="logoutBtn" onclick="logout()">Sair</button></div></header>
+
+<section class="auth-layout" id="authScreen">
+<div class="panel">
+<h1>Gestão profissional para entregadores</h1>
+<p>Cadastro com e-mail, senha, telefone como chave PIX, GPS real para rotas e painel administrativo para a empresa controlar usuários, quilômetros, pontos e pagamentos.</p>
+<div class="badge-row"><span class="badge success">1 KM = 10 pontos</span><span class="badge">100 pontos = R$ 1,00</span><span class="badge warn">Saque mínimo R$ 10,00</span></div>
+<div class="divider"></div><p><strong>Acesso da empresa:</strong> admin@giropro.com / admin123</p>
+</div>
+
+<div class="panel">
+<div class="tab-row"><button class="btn tab active" id="tabLogin" onclick="showAuthTab('login')">Entrar</button><button class="btn tab" id="tabRegister" onclick="showAuthTab('register')">Cadastrar entregador</button><button class="btn tab" id="tabAdmin" onclick="showAuthTab('admin')">Empresa</button></div>
+
+<div id="loginForm">
+<h2>Login do entregador</h2>
+<label for="loginEmail">E-mail</label><input id="loginEmail" type="email" placeholder="entregador@email.com" autocomplete="email">
+<label for="loginPassword">Senha</label><input id="loginPassword" type="password" placeholder="Digite sua senha" autocomplete="current-password">
+<button class="btn btn-primary btn-wide" onclick="loginDriver()">Entrar</button>
+</div>
+
+<div class="hidden" id="registerForm">
+<h2>Cadastrar entregador</h2>
+<label for="registerName">Nome completo</label><input id="registerName" type="text" placeholder="Ex: Rafael Silva" autocomplete="name">
+<div class="form-grid">
+<div><label for="registerEmail">E-mail</label><input id="registerEmail" type="email" placeholder="voce@email.com" autocomplete="email"></div>
+<div><label for="registerPhone">Telefone e chave PIX</label><input id="registerPhone" type="tel" placeholder="(11) 99999-9999" autocomplete="tel"></div>
+</div>
+<div class="form-grid">
+<div><label for="registerPassword">Senha</label><input id="registerPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"></div>
+<div><label for="confirmPassword">Confirmar senha</label><input id="confirmPassword" type="password" placeholder="Repita a senha" autocomplete="new-password"></div>
+</div>
+<button class="btn btn-primary btn-wide" onclick="registerDriver()">Criar conta</button>
+</div>
+
+<div class="hidden" id="adminForm">
+<h2>Painel da empresa</h2>
+<label for="adminEmail">E-mail administrativo</label><input id="adminEmail" type="email" value="admin@giropro.com">
+<label for="adminPassword">Senha</label><input id="adminPassword" type="password" placeholder="admin123">
+<button class="btn btn-primary btn-wide" onclick="loginAdmin()">Entrar no painel</button>
+</div>
+</div>
+</section>
+
+<section class="hidden" id="driverPlatform">
+<div class="app-grid">
+<div>
+<div class="panel">
+<h1 id="welcome">Olá</h1><p>Controle sua quilometragem, acompanhe seus pontos e solicite o pagamento via PIX usando seu telefone cadastrado.</p>
+<div class="stats">
+<div class="stat"><span>Quilometragem</span><strong id="totalKm">0</strong><small>KM acumulados</small></div>
+<div class="stat"><span>Pontos</span><strong id="totalPoints">0</strong><small>Pontos disponíveis</small></div>
+<div class="stat"><span>Saldo PIX</span><strong id="availableBalance">R$ 0,00</strong><small>Valor liberado</small></div>
+<div class="stat"><span>Nível</span><strong id="level">Bronze</strong><small id="levelBenefit">5% em oficinas</small></div>
+</div>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+<div class="split-line"><span id="progressText">0 KM acumulados</span><span>Meta Diamante: 600 KM</span></div>
+</div>
+
+<div class="panel" style="margin-top:22px">
+<h2>Rota com GPS real</h2>
+<p>Ao iniciar a rota, o navegador pedirá permissão de localização. A quilometragem acumula em tempo real e os pontos entram na carteira somente ao finalizar.</p>
+<div class="route-window">
+<div class="badge-row"><span class="badge warn" id="gpsStatus">GPS parado</span><span class="badge" id="routeStartedAt">Rota não iniciada</span><span class="badge" id="gpsAccuracy">Precisão aguardando</span></div>
+<div class="route-metrics">
+<div class="route-metric"><span>KM da rota</span><strong id="liveRouteDistance">0.00</strong></div>
+<div class="route-metric"><span>Pontos gerando</span><strong id="liveRoutePoints">0</strong></div>
+<div class="route-metric"><span>Valor estimado</span><strong id="liveRouteMoney">R$ 0,00</strong></div>
+</div>
+<div class="live-map" id="liveMap"></div>
+<div class="map-note" id="mapDailySummary">Trajetória de hoje aguardando GPS.</div>
+<div class="route-actions"><button class="btn btn-primary" id="startRouteBtn" onclick="openRouteStartModal()">Iniciar quilometragem</button><button class="btn btn-danger" id="finishRouteBtn" onclick="finishRoute()" disabled>Finalizar rota</button></div>
+</div>
+<div class="divider"></div><h3>Histórico de rotas e pontos</h3><div class="history" id="pointsHistory"></div>
+</div>
+</div>
+
+<aside>
+<div class="panel">
+<h2>Carteira PIX</h2><p>Valor disponível para saque com base nos pontos acumulados.</p>
+<div class="wallet-balance" id="walletBalance">R$ 0,00</div>
+<div class="badge-row"><span class="badge success" id="pixKeyBadge">PIX não cadastrado</span><span class="badge warn">Mínimo R$ 10,00</span></div>
+<div class="pix-box"><h3>Solicitar pagamento</h3><p>A empresa verá sua solicitação no painel administrativo para aprovar ou recusar.</p><button class="btn btn-primary btn-wide" onclick="requestPix()">Receber via PIX</button></div>
+</div>
+<div class="panel" style="margin-top:22px"><h2>Pedidos de PIX</h2><div class="history" id="pixHistory"></div></div>
+</aside>
+</div>
+</section>
+
+<section class="hidden" id="adminPlatform">
+<div class="panel">
+<h1>Painel administrativo</h1><p>Controle geral dos entregadores, solicitações PIX, quilometragem, pontos e indicadores do negócio.</p>
+<div class="stats">
+<div class="stat"><span>Entregadores</span><strong id="adminDrivers">0</strong><small>Usuários cadastrados</small></div>
+<div class="stat"><span>KM total</span><strong id="adminKm">0</strong><small>Rodados na plataforma</small></div>
+<div class="stat"><span>PIX pendente</span><strong id="adminPixPending">R$ 0,00</strong><small>Aguardando análise</small></div>
+<div class="stat"><span>PIX pago</span><strong id="adminPixPaid">R$ 0,00</strong><small>Pagamentos aprovados</small></div>
+</div>
+</div>
+
+<div class="admin-grid">
+<div class="panel"><h2>Solicitações PIX</h2><div class="table-wrap"><table><thead><tr><th>Entregador</th><th>PIX</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody id="adminPixTable"></tbody></table></div></div>
+<div class="panel"><h2>Entregadores</h2><div class="table-wrap"><table><thead><tr><th>Nome</th><th>Contato</th><th>KM</th><th>Pontos</th><th>Status</th></tr></thead><tbody id="adminDriversTable"></tbody></table></div></div>
+<div class="panel"><h2>Rotas finalizadas</h2><div class="history" id="adminRoutesHistory"></div></div>
+<div class="panel"><h2>Resumo do negócio</h2><div class="history" id="adminBusinessSummary"></div></div>
+</div>
+</section>
+</main>
+
+<div class="modal-backdrop hidden" id="routeStartModal">
+<div class="modal">
+<h2>Iniciar rastreamento</h2>
+<p>O mapa ao vivo vai acompanhar sua posição, calcular a quilometragem e guardar a trajetória de hoje. Mantenha o GPS ativo até finalizar a rota.</p>
+<div class="badge-row"><span class="badge">Mapa ao vivo</span><span class="badge">Histórico do dia</span><span class="badge warn">Permissão de localização</span></div>
+<div class="modal-actions"><button class="btn btn-ghost" onclick="closeRouteStartModal()">Cancelar</button><button class="btn btn-primary" onclick="confirmStartRoute()">Começar agora</button></div>
+</div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const POINTS_PER_KM=10,POINTS_PER_REAL=100,MIN_PIX_AMOUNT=10,STORAGE_KEY="giroProBusiness",ADMIN_EMAIL="admin@giropro.com",ADMIN_PASSWORD="admin123";
+let db={drivers:[],pixRequests:[],routes:[],dailyTracks:[],session:null};
+let watchId=null,lastPosition=null,currentRoute=null,liveMap=null,livePolyline=null,dailyPolyline=null,liveMarker=null;
+
+function saveDb(){localStorage.setItem(STORAGE_KEY,JSON.stringify(db))}
+function loadDb(){const saved=localStorage.getItem(STORAGE_KEY);if(saved)db=JSON.parse(saved);db.drivers=db.drivers||[];db.pixRequests=db.pixRequests||[];db.routes=db.routes||[];db.dailyTracks=db.dailyTracks||[];db.session=db.session||null;if(db.session?.role==="driver")showDriverPlatform();if(db.session?.role==="admin")showAdminPlatform()}
+function createId(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();return String(Date.now())+Math.random().toString(16).slice(2)}
+function formatMoney(v){return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function formatDate(d){return new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(d)}
+function getTodayKey(){const n=new Date(),y=n.getFullYear(),m=String(n.getMonth()+1).padStart(2,"0"),d=String(n.getDate()).padStart(2,"0");return`${y}-${m}-${d}`}
+function showAuthTab(tab){["login","register","admin"].forEach(n=>{document.getElementById(`${n}Form`).classList.toggle("hidden",n!==tab);document.getElementById(`tab${n.charAt(0).toUpperCase()+n.slice(1)}`).classList.toggle("active",n===tab)})}
+
+function registerDriver(){
+const name=document.getElementById("registerName").value.trim(),email=document.getElementById("registerEmail").value.trim().toLowerCase(),phone=document.getElementById("registerPhone").value.trim(),password=document.getElementById("registerPassword").value,confirm=document.getElementById("confirmPassword").value;
+if(!name||!email||!phone||!password||!confirm){alert("Preencha todos os campos do cadastro.");return}
+if(password.length<6){alert("A senha precisa ter no mínimo 6 caracteres.");return}
+if(password!==confirm){alert("As senhas não conferem.");return}
+if(db.drivers.some(d=>d.email===email)){alert("Já existe um entregador cadastrado com este e-mail.");return}
+const driver={id:createId(),name,email,phone,pixKey:phone,password,totalKm:0,points:0,paidAmount:0,status:"Ativo",createdAt:new Date().toISOString()};
+db.drivers.push(driver);db.session={role:"driver",driverId:driver.id};saveDb();showDriverPlatform()
+}
+
+function loginDriver(){
+const email=document.getElementById("loginEmail").value.trim().toLowerCase(),password=document.getElementById("loginPassword").value,driver=db.drivers.find(d=>d.email===email&&d.password===password);
+if(!driver){alert("E-mail ou senha inválidos.");return}
+db.session={role:"driver",driverId:driver.id};saveDb();showDriverPlatform()
+}
+
+function loginAdmin(){
+const email=document.getElementById("adminEmail").value.trim().toLowerCase(),password=document.getElementById("adminPassword").value;
+if(email!==ADMIN_EMAIL||password!==ADMIN_PASSWORD){alert("Acesso administrativo inválido.");return}
+db.session={role:"admin"};saveDb();showAdminPlatform()
+}
+
+function logout(){
+stopRouteTracking();db.session=null;saveDb();
+document.getElementById("authScreen").classList.remove("hidden");
+document.getElementById("driverPlatform").classList.add("hidden");
+document.getElementById("adminPlatform").classList.add("hidden");
+document.getElementById("logoutBtn").classList.add("hidden");
+document.getElementById("sessionStatus").innerText="Sistema online"
+}
+
+function getCurrentDriver(){return db.drivers.find(d=>d.id===db.session?.driverId)}
+function showDriverPlatform(){document.getElementById("authScreen").classList.add("hidden");document.getElementById("driverPlatform").classList.remove("hidden");document.getElementById("adminPlatform").classList.add("hidden");document.getElementById("logoutBtn").classList.remove("hidden");document.getElementById("sessionStatus").innerText="Entregador logado";renderDriver();setTimeout(()=>{initializeLiveMap();renderDailyTrackOnMap()},150)}
+function showAdminPlatform(){document.getElementById("authScreen").classList.add("hidden");document.getElementById("driverPlatform").classList.add("hidden");document.getElementById("adminPlatform").classList.remove("hidden");document.getElementById("logoutBtn").classList.remove("hidden");document.getElementById("sessionStatus").innerText="Empresa logada";renderAdmin()}
+function openRouteStartModal(){document.getElementById("routeStartModal").classList.remove("hidden")}
+function closeRouteStartModal(){document.getElementById("routeStartModal").classList.add("hidden")}
+function confirmStartRoute(){closeRouteStartModal();startRoute()}
+
+function startRoute(){
+if(watchId!==null){alert("Já existe uma rota em andamento.");return}
+if(!navigator.geolocation){alert("GPS não suportado neste navegador.");return}
+currentRoute={distance:0,startedAt:new Date(),lastAccuracy:null,path:[]};lastPosition=null;initializeLiveMap();
+document.getElementById("gpsStatus").innerText="GPS ativando";document.getElementById("gpsStatus").className="badge warn";
+document.getElementById("startRouteBtn").disabled=true;document.getElementById("finishRouteBtn").disabled=false;renderActiveRoute();
+watchId=navigator.geolocation.watchPosition(handleRoutePosition,handleRouteError,{enableHighAccuracy:true,maximumAge:0,timeout:15000})
+}
+
+function finishRoute(){
+const driver=getCurrentDriver();if(!driver||!currentRoute){alert("Nenhuma rota em andamento.");return}
+const roundedKm=Number(currentRoute.distance.toFixed(2));
+if(roundedKm<=0){stopRouteTracking();renderActiveRoute();alert("Rota finalizada sem quilometragem suficiente para gerar pontos.");return}
+const earnedPoints=Math.round(roundedKm*POINTS_PER_KM);driver.totalKm=Number((driver.totalKm+roundedKm).toFixed(2));driver.points+=earnedPoints;
+db.routes.unshift({id:createId(),driverId:driver.id,driverName:driver.name,km:roundedKm,points:earnedPoints,path:currentRoute.path,startedAt:currentRoute.startedAt.toISOString(),finishedAt:new Date().toISOString()});
+stopRouteTracking();saveDb();renderDriver();alert("Rota finalizada. Pontos adicionados na carteira.")
+}
+
+function stopRouteTracking(){
+if(watchId!==null)navigator.geolocation.clearWatch(watchId);
+watchId=null;lastPosition=null;currentRoute=null;
+const s=document.getElementById("startRouteBtn"),f=document.getElementById("finishRouteBtn");
+if(s&&f){s.disabled=false;f.disabled=true}
+if(livePolyline)livePolyline.setLatLngs([]);
+if(liveMarker&&liveMap){liveMap.removeLayer(liveMarker);liveMarker=null}
+}
+
+function handleRoutePosition(position){
+if(!currentRoute)return;
+const coords={lat:position.coords.latitude,lon:position.coords.longitude},accuracy=Math.round(position.coords.accuracy||0);
+currentRoute.lastAccuracy=accuracy;document.getElementById("gpsStatus").innerText="GPS rastreando";document.getElementById("gpsStatus").className="badge success";document.getElementById("gpsAccuracy").innerText=`Precisão: ${accuracy} m`;
+if(accuracy>100){lastPosition=coords;renderActiveRoute();return}
+if(lastPosition){const distance=calculateDistance(lastPosition.lat,lastPosition.lon,coords.lat,coords.lon);if(distance>=.005&&distance<=2)currentRoute.distance=Number((currentRoute.distance+distance).toFixed(4))}
+lastPosition=coords;saveTrackPoint(coords,accuracy);updateLiveMap(coords);saveDb();renderActiveRoute()
+}
+
+function handleRouteError(error){
+const m={1:"Permissão de localização negada",2:"Localização indisponível",3:"Tempo esgotado ao buscar GPS"};
+document.getElementById("gpsStatus").innerText=m[error.code]||"Erro no GPS";document.getElementById("gpsStatus").className="badge warn"
+}
+
+function calculateDistance(lat1,lon1,lat2,lon2){const R=6371,dLat=toRadians(lat2-lat1),dLon=toRadians(lon2-lon1),a=Math.sin(dLat/2)**2+Math.cos(toRadians(lat1))*Math.cos(toRadians(lat2))*Math.sin(dLon/2)**2;return R*(2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)))}
+function toRadians(v){return v*Math.PI/180}
+
+function initializeLiveMap(){
+if(!window.L||!document.getElementById("liveMap")){document.getElementById("mapDailySummary").innerText="Mapa indisponível. Verifique sua conexão com a internet.";return}
+if(liveMap){setTimeout(()=>liveMap.invalidateSize(),100);return}
+liveMap=L.map("liveMap",{zoomControl:true,attributionControl:true}).setView([-23.5505,-46.6333],13);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(liveMap);
+dailyPolyline=L.polyline([],{color:"#3B82F6",weight:4,opacity:.65}).addTo(liveMap);
+livePolyline=L.polyline([],{color:"#06B6D4",weight:5,opacity:.95}).addTo(liveMap);
+setTimeout(()=>liveMap.invalidateSize(),100)
+}
+
+function getTodayTrack(driverId){
+const date=getTodayKey();let track=db.dailyTracks.find(t=>t.driverId===driverId&&t.date===date);
+if(!track){track={id:createId(),driverId,date,points:[],updatedAt:new Date().toISOString()};db.dailyTracks.push(track)}
+return track
+}
+
+function saveTrackPoint(coords,accuracy){
+const driver=getCurrentDriver();if(!driver||!currentRoute)return;
+const point={lat:Number(coords.lat.toFixed(6)),lon:Number(coords.lon.toFixed(6)),accuracy,time:new Date().toISOString()};
+currentRoute.path.push(point);
+const todayTrack=getTodayTrack(driver.id);todayTrack.points.push(point);todayTrack.updatedAt=point.time
+}
+
+function updateLiveMap(coords){
+if(!window.L)return;initializeLiveMap();if(!liveMap)return;
+const latLng=[coords.lat,coords.lon],currentPath=currentRoute.path.map(p=>[p.lat,p.lon]);
+livePolyline.setLatLngs(currentPath);
+if(!liveMarker){liveMarker=L.circleMarker(latLng,{radius:8,color:"#06B6D4",fillColor:"#3B82F6",fillOpacity:1,weight:3}).addTo(liveMap)}else liveMarker.setLatLng(latLng);
+liveMap.setView(latLng,Math.max(liveMap.getZoom(),16));renderDailyTrackOnMap()
+}
+
+function renderDailyTrackOnMap(){
+const driver=getCurrentDriver();if(!driver)return;initializeLiveMap();
+const todayTrack=db.dailyTracks.find(t=>t.driverId===driver.id&&t.date===getTodayKey()),points=todayTrack?.points||[];
+document.getElementById("mapDailySummary").innerText=points.length?`Trajetória de hoje guardada: ${points.length} pontos de GPS.`:"Trajetória de hoje aguardando GPS.";
+if(!liveMap||!dailyPolyline)return;
+const dailyPath=points.map(p=>[p.lat,p.lon]);dailyPolyline.setLatLngs(dailyPath);
+if(dailyPath.length&&!currentRoute)liveMap.setView(dailyPath[dailyPath.length-1],15)
+}
+
+function getAvailableBalance(driver){return driver.points/POINTS_PER_REAL}
+
+function requestPix(){
+const driver=getCurrentDriver(),amount=getAvailableBalance(driver);
+if(amount<MIN_PIX_AMOUNT){alert("O saque mínimo via PIX é de R$ 10,00.");return}
+const usedPoints=driver.points;driver.points=0;
+db.pixRequests.unshift({id:createId(),driverId:driver.id,driverName:driver.name,email:driver.email,phone:driver.phone,pixKey:driver.pixKey,amount,points:usedPoints,status:"Pendente",requestedAt:new Date().toISOString(),decidedAt:null});
+saveDb();renderDriver();alert("Pedido de PIX criado. A empresa precisa aprovar no painel administrativo.")
+}
+
+function updatePixStatus(id,status){
+const req=db.pixRequests.find(i=>i.id===id);if(!req)return;
+req.status=status;req.decidedAt=new Date().toISOString();
+const driver=db.drivers.find(d=>d.id===req.driverId);
+if(driver&&status==="Pago")driver.paidAmount=Number((driver.paidAmount+req.amount).toFixed(2));
+if(driver&&status==="Recusado")driver.points+=req.points;
+saveDb();renderAdmin()
+}
+
+function getLevel(driver){
+if(driver.totalKm>=600)return{name:"Diamante",benefit:"20% em oficinas",progress:100};
+if(driver.totalKm>=300)return{name:"Ouro",benefit:"15% em oficinas",progress:driver.totalKm/600*100};
+if(driver.totalKm>=100)return{name:"Prata",benefit:"10% em oficinas",progress:driver.totalKm/600*100};
+return{name:"Bronze",benefit:"5% em oficinas",progress:driver.totalKm/600*100}
+}
+
+function renderActiveRoute(){
+const distance=currentRoute?currentRoute.distance:0,points=Math.round(distance*POINTS_PER_KM),money=points/POINTS_PER_REAL;
+document.getElementById("liveRouteDistance").innerText=distance.toFixed(2);
+document.getElementById("liveRoutePoints").innerText=points;
+document.getElementById("liveRouteMoney").innerText=formatMoney(money);
+if(currentRoute)document.getElementById("routeStartedAt").innerText=`Iniciada: ${formatDate(currentRoute.startedAt)}`;
+else{document.getElementById("gpsStatus").innerText="GPS parado";document.getElementById("gpsStatus").className="badge warn";document.getElementById("routeStartedAt").innerText="Rota não iniciada";document.getElementById("gpsAccuracy").innerText="Precisão aguardando"}
+}
+
+function renderDriver(){
+const driver=getCurrentDriver();if(!driver)return logout();
+const level=getLevel(driver),balance=getAvailableBalance(driver),driverRoutes=db.routes.filter(r=>r.driverId===driver.id),driverPix=db.pixRequests.filter(r=>r.driverId===driver.id);
+document.getElementById("welcome").innerText=`Olá, ${driver.name}`;
+document.getElementById("totalKm").innerText=driver.totalKm.toFixed(2);
+document.getElementById("totalPoints").innerText=driver.points;
+document.getElementById("availableBalance").innerText=formatMoney(balance);
+document.getElementById("walletBalance").innerText=formatMoney(balance);
+document.getElementById("level").innerText=level.name;
+document.getElementById("levelBenefit").innerText=level.benefit;
+document.getElementById("progressText").innerText=`${driver.totalKm.toFixed(2)} KM acumulados`;
+document.getElementById("progressBar").style.width=`${Math.min(level.progress,100)}%`;
+document.getElementById("pixKeyBadge").innerText=`PIX telefone: ${driver.pixKey}`;
+document.getElementById("pointsHistory").innerHTML=driverRoutes.length?driverRoutes.map(r=>`<div class="history-item"><div><strong>Rota GPS finalizada</strong><small>${formatDate(new Date(r.finishedAt))} - ${r.km.toFixed(2)} KM</small></div><div class="history-value">+${r.points} pts</div></div>`).join(""):'<div class="empty">Nenhuma rota finalizada ainda.</div>';
+document.getElementById("pixHistory").innerHTML=driverPix.length?driverPix.map(i=>`<div class="history-item"><div><strong>${i.status}</strong><small>${formatDate(new Date(i.requestedAt))} - ${i.points} pontos</small></div><div class="history-value">${formatMoney(i.amount)}</div></div>`).join(""):'<div class="empty">Nenhum pedido de PIX feito.</div>';
+renderActiveRoute();renderDailyTrackOnMap()
+}
+
+function renderAdmin(){
+const totalKm=db.drivers.reduce((s,d)=>s+d.totalKm,0),pendingPix=db.pixRequests.filter(i=>i.status==="Pendente").reduce((s,i)=>s+i.amount,0),paidPix=db.pixRequests.filter(i=>i.status==="Pago").reduce((s,i)=>s+i.amount,0),totalPoints=db.drivers.reduce((s,d)=>s+d.points,0);
+document.getElementById("adminDrivers").innerText=db.drivers.length;
+document.getElementById("adminKm").innerText=totalKm.toFixed(2);
+document.getElementById("adminPixPending").innerText=formatMoney(pendingPix);
+document.getElementById("adminPixPaid").innerText=formatMoney(paidPix);
+document.getElementById("adminPixTable").innerHTML=db.pixRequests.length?db.pixRequests.map(i=>`<tr><td><strong>${i.driverName}</strong><br><small>${i.email}</small></td><td>${i.pixKey}</td><td>${formatMoney(i.amount)}<br><small>${i.points} pts</small></td><td><span class="badge ${i.status==="Pago"?"success":i.status==="Recusado"?"danger":"warn"}">${i.status}</span></td><td><div class="table-actions"><button class="btn btn-primary" onclick="updatePixStatus('${i.id}','Pago')" ${i.status!=="Pendente"?"disabled":""}>Aprovar</button><button class="btn btn-danger" onclick="updatePixStatus('${i.id}','Recusado')" ${i.status!=="Pendente"?"disabled":""}>Recusar</button></div></td></tr>`).join(""):'<tr><td colspan="5">Nenhuma solicitação PIX.</td></tr>';
+document.getElementById("adminDriversTable").innerHTML=db.drivers.length?db.drivers.map(d=>`<tr><td><strong>${d.name}</strong><br><small>${formatDate(new Date(d.createdAt))}</small></td><td>${d.email}<br><small>PIX: ${d.pixKey}</small></td><td>${d.totalKm.toFixed(2)} KM</td><td>${d.points} pts</td><td><span class="badge success">${d.status}</span></td></tr>`).join(""):'<tr><td colspan="5">Nenhum entregador cadastrado.</td></tr>';
+document.getElementById("adminRoutesHistory").innerHTML=db.routes.length?db.routes.map(r=>`<div class="history-item"><div><strong>${r.driverName}</strong><small>${formatDate(new Date(r.finishedAt))} - ${r.km.toFixed(2)} KM - ${(r.path||[]).length} pontos no mapa</small></div><div class="history-value">+${r.points} pts</div></div>`).join(""):'<div class="empty">Nenhuma rota finalizada.</div>';
+document.getElementById("adminBusinessSummary").innerHTML=`<div class="history-item"><div><strong>Pontos em aberto</strong><small>Saldo ainda dentro das carteiras</small></div><div class="history-value">${totalPoints} pts</div></div><div class="history-item"><div><strong>Valor futuro estimado</strong><small>Se todos os pontos virarem PIX</small></div><div class="history-value">${formatMoney(totalPoints/POINTS_PER_REAL)}</div></div><div class="history-item"><div><strong>Solicitações totais</strong><small>Pedidos feitos por entregadores</small></div><div class="history-value">${db.pixRequests.length}</div></div><div class="history-item"><div><strong>Trajetórias do dia</strong><small>Registros de GPS guardados</small></div><div class="history-value">${db.dailyTracks.length}</div></div>`
+}
+
+loadDb();
+</script>
+</body>
+</html>
